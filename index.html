@@ -3,664 +3,418 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Devis Mush Days 2026</title>
+    <title>FRENCH MUSH x BOTE — Mush Days 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg: #0B0B0F;
+            --surface: #141418;
+            --border: #222228;
+            --text: #EAEAEE;
+            --text-sec: #8A8A92;
+            --text-mute: #55555E;
+            --gold: #C8A96E;
+            --gold-dim: rgba(200,169,110,0.12);
+            --gold-border: rgba(200,169,110,0.25);
+            --r: 10px;
+            --ease: cubic-bezier(0.16,1,0.3,1);
         }
 
-        body {
-            font-family: 'Courier New', monospace;
-            background: #f5f5f5;
-            color: #1a1a1a;
-            overflow: hidden;
+        *{margin:0;padding:0;box-sizing:border-box}
+        ::selection{background:rgba(200,169,110,0.3);color:var(--text)}
+        html,body{height:100%;overflow:hidden}
+
+        body{
+            font-family:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+            background:var(--bg);
+            background-image:radial-gradient(ellipse at 50% 0%,rgba(200,169,110,0.04) 0%,transparent 50%);
+            color:var(--text);
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
         }
 
-        .slideshow {
-            width: 100vw;
-            height: 100vh;
-            position: relative;
+        body::after{
+            content:'';position:fixed;inset:0;opacity:0.018;
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            pointer-events:none;z-index:50;
         }
 
-        .slide {
-            width: 100%;
-            height: 100%;
-            position: absolute;
-            top: 0;
-            left: 0;
-            opacity: 0;
-            transition: opacity 0.6s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 4rem 6rem;
+        .progress{
+            position:fixed;top:0;left:0;height:2px;
+            background:var(--gold);
+            box-shadow:0 0 12px rgba(200,169,110,0.3);
+            transition:width 0.5s var(--ease);z-index:200;
         }
 
-        @media (max-width: 1024px) {
-            .slide {
-                padding: 3rem 4rem;
-            }
+        .brand{
+            position:fixed;top:2rem;right:3rem;
+            font-size:0.65rem;font-weight:600;letter-spacing:0.2em;
+            color:var(--text-mute);z-index:100;
         }
 
-        @media (max-width: 768px) {
-            .slide {
-                padding: 2rem 2rem;
-                justify-content: flex-start;
-                padding-top: 4rem;
-            }
+        .deck{position:relative;width:100vw;height:100vh}
+
+        .slide{
+            position:absolute;inset:0;
+            display:flex;align-items:center;justify-content:center;
+            padding:5rem 4rem 6rem;
+            opacity:0;pointer-events:none;transition:opacity 0.5s ease;
+        }
+        .slide.active{opacity:1;pointer-events:auto}
+        .slide-inner{width:100%;max-width:900px}
+
+        .rv{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s var(--ease)}
+        .slide.active .rv{opacity:1;transform:translateY(0)}
+        .slide.active .rv.d1{transition-delay:.08s}
+        .slide.active .rv.d2{transition-delay:.16s}
+        .slide.active .rv.d3{transition-delay:.24s}
+        .slide.active .rv.d4{transition-delay:.32s}
+
+        @media(prefers-reduced-motion:reduce){
+            .rv{transition:none!important;opacity:1!important;transform:none!important}
+            .slide,.progress{transition:none!important}
         }
 
-        @media (max-width: 480px) {
-            .slide {
-                padding: 1.5rem 1.5rem;
-                padding-top: 3rem;
-            }
+        /* Title */
+        .tc{text-align:center}
+        .title-main{
+            font-size:clamp(2.4rem,7vw,4.5rem);
+            font-weight:200;letter-spacing:-0.04em;line-height:1.05;
+        }
+        .title-main span{font-weight:500}
+        .accent-bar{
+            width:0;height:2px;background:var(--gold);margin:2rem auto;
+            transition:width 0.9s var(--ease) 0.25s;
+        }
+        .slide.active .accent-bar{width:60px}
+        .title-sub{
+            font-size:clamp(0.75rem,1.5vw,0.95rem);
+            font-weight:400;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-mute);
         }
 
-        .slide.active {
-            opacity: 1;
+        /* Section */
+        .tag{font-size:0.65rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem}
+        .heading{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:300;letter-spacing:-0.03em;line-height:1.15;margin-bottom:1rem}
+        .heading strong{font-weight:600}
+        .desc{font-size:0.95rem;line-height:1.7;color:var(--text-sec);max-width:600px}
+        .desc strong{color:var(--text);font-weight:600}
+
+        /* Metrics */
+        .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2rem}
+        .mc{
+            background:var(--surface);border:1px solid var(--border);
+            border-radius:var(--r);padding:1.75rem 1.25rem;text-align:center;
+            transition:border-color .3s,transform .3s;
+        }
+        .mc:hover{border-color:var(--gold-border);transform:translateY(-3px)}
+        .mc-n{font-size:2.5rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:.5rem}
+        .mc-l{font-size:0.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-sec)}
+        .mc-d{font-size:0.7rem;color:var(--text-mute);margin-top:.3rem}
+        .mc-info{flex:1}
+
+        .m-total{
+            margin-top:1.25rem;padding:1rem 1.5rem;
+            background:var(--gold-dim);border:1px solid var(--gold-border);border-radius:var(--r);
+            display:flex;justify-content:space-between;align-items:center;
+        }
+        .m-total-l{font-size:0.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+        .m-total-v{font-size:1.3rem;font-weight:700;color:var(--gold)}
+
+        /* Single metric */
+        .mc-single{
+            background:var(--surface);border:1px solid var(--border);
+            border-radius:var(--r);padding:2.5rem 2rem;
+            display:flex;align-items:center;gap:2rem;
+            margin-top:2rem;max-width:400px;
+            transition:border-color .3s;
+        }
+        .mc-single:hover{border-color:var(--gold-border)}
+        .mc-single .mc-n{font-size:3rem;margin-bottom:0}
+
+        /* Info card */
+        .ic{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-top:1.5rem}
+        .ir{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--border)}
+        .ir:last-child{border-bottom:none}
+        .ir-l{font-size:0.8rem;font-weight:500;color:var(--text-sec)}
+        .ir-v{font-size:0.9rem;font-weight:600}
+        .ir.hl{background:var(--gold-dim)}
+        .ir.hl .ir-l,.ir.hl .ir-v{color:var(--gold);font-weight:700}
+
+        /* Tables */
+        .tbl{
+            width:100%;border-collapse:separate;border-spacing:0;
+            background:var(--surface);border:1px solid var(--border);
+            border-radius:var(--r);overflow:hidden;margin-top:1.5rem;
+        }
+        .tbl th{
+            padding:.85rem 1.5rem;text-align:left;
+            font-size:0.65rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+            color:var(--text-mute);background:rgba(255,255,255,0.015);border-bottom:1px solid var(--border);
+        }
+        .tbl th.r{text-align:right}
+        .tbl td{padding:.85rem 1.5rem;font-size:0.88rem;border-bottom:1px solid var(--border);color:var(--text-sec)}
+        .tbl td.r{text-align:right}
+        .tbl td.b{font-weight:600;color:var(--text)}
+        .tbl td.gold{color:var(--gold);font-weight:500;font-size:0.75rem}
+        .tbl tr:last-child td{border-bottom:none}
+        .tbl tr:hover td{background:rgba(255,255,255,0.015)}
+        .tbl .rt{background:rgba(255,255,255,0.025)}
+        .tbl .rt td{font-weight:600;color:var(--text)}
+
+        /* Recap cards */
+        .recap{margin-top:1.5rem;display:flex;flex-direction:column;gap:.75rem}
+        .recap-item{
+            background:var(--surface);border:1px solid var(--border);
+            border-radius:var(--r);padding:1.25rem 1.5rem;
+            display:flex;justify-content:space-between;align-items:center;
+        }
+        .recap-left{flex:1}
+        .recap-label{font-size:0.9rem;font-weight:600;color:var(--text)}
+        .recap-sub{font-size:0.72rem;color:var(--text-mute);margin-top:.15rem}
+        .recap-amt{font-size:1.1rem;font-weight:700;color:var(--text);white-space:nowrap;margin-left:1rem}
+
+        .recap-total{
+            background:var(--gold-dim);border:1px solid var(--gold-border);
+            border-radius:var(--r);padding:1.25rem 1.5rem;
+            display:flex;justify-content:space-between;align-items:center;
+        }
+        .recap-total-label{
+            font-size:0.7rem;font-weight:700;letter-spacing:0.15em;
+            text-transform:uppercase;color:var(--gold);
+        }
+        .recap-total-amt{font-size:1.5rem;font-weight:700;color:var(--gold)}
+
+        /* Nav */
+        .nav{
+            position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);
+            display:flex;align-items:center;gap:.75rem;z-index:100;
+        }
+        .nav-btn{
+            width:2.25rem;height:2.25rem;border:1px solid var(--border);
+            border-radius:50%;background:var(--surface);color:var(--text-mute);
+            cursor:pointer;display:flex;align-items:center;justify-content:center;
+            font-size:0.85rem;transition:all .25s ease;-webkit-tap-highlight-color:transparent;
+        }
+        .nav-btn:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+        .nav-btn:active{transform:scale(0.92)}
+
+        .dots{display:flex;gap:.4rem}
+        .dot{width:7px;height:7px;border-radius:50%;background:var(--border);cursor:pointer;transition:all .3s ease}
+        .dot.on{background:var(--gold);transform:scale(1.35);box-shadow:0 0 8px rgba(200,169,110,0.35)}
+
+        .counter{
+            position:fixed;bottom:2.25rem;right:3rem;
+            font-size:0.7rem;font-weight:500;letter-spacing:.08em;color:var(--text-mute);z-index:100;
+        }
+        .counter .c{color:var(--text-sec);font-weight:600}
+
+        /* Responsive */
+        @media(max-width:900px){.slide{padding:4rem 3rem 5.5rem}.brand{top:1.5rem;right:2rem}}
+
+        @media(max-width:680px){
+            .slide{padding:2.5rem 1.5rem 4rem;align-items:flex-start;overflow-y:auto}
+            .brand{top:1.25rem;right:1.5rem;font-size:.6rem}
+            .heading{font-size:1.5rem;margin-bottom:.75rem}
+            .tag{margin-bottom:.5rem}
+            .desc{font-size:.85rem}
+            .metrics{gap:.75rem;margin-top:1.25rem}
+            .mc{padding:1.25rem 1rem}
+            .mc-n{font-size:2rem}
+            .mc-l{font-size:.6rem}
+            .m-total{margin-top:1rem}
+            .mc-single{padding:1.5rem;gap:1.25rem;margin-top:1.25rem}
+            .mc-single .mc-n{font-size:2.5rem}
+            .nav{bottom:1rem}
+            .counter{bottom:1.25rem;right:1.5rem}
+            .tbl{margin-top:1rem}
+            .tbl th,.tbl td{padding:.65rem .9rem;font-size:.78rem}
+            .ir{padding:.85rem 1.1rem}
+            .ic{margin-top:1rem}
+            .recap{margin-top:1rem;gap:.5rem}
+            .recap-item{padding:1rem 1.25rem}
+            .recap-total{padding:1rem 1.25rem}
+            .recap-total-amt{font-size:1.3rem}
         }
 
-        .slide-header {
-            margin-bottom: 3rem;
-        }
-
-        .slide-title {
-            font-size: 4rem;
-            font-weight: 400;
-            letter-spacing: -0.02em;
-            margin-bottom: 0;
-            text-transform: uppercase;
-            border-bottom: 2px solid #1a1a1a;
-            padding-bottom: 1rem;
-        }
-
-        @media (max-width: 1024px) {
-            .slide-title {
-                font-size: 3rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .slide-title {
-                font-size: 2.5rem;
-                padding-bottom: 0.75rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .slide-title {
-                font-size: 2rem;
-                padding-bottom: 0.5rem;
-            }
-        }
-
-        .slide-subtitle {
-            font-size: 1.1rem;
-            font-weight: 400;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: #666;
-            margin-bottom: 0.5rem;
-        }
-
-        @media (max-width: 768px) {
-            .slide-subtitle {
-                font-size: 1rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .slide-subtitle {
-                font-size: 0.9rem;
-            }
-        }
-
-        .slide-content {
-            max-width: 1200px;
-        }
-
-        .info-box {
-            background: white;
-            border: 1px solid #1a1a1a;
-            padding: 2.5rem;
-            margin-bottom: 2rem;
-            line-height: 1.6;
-            font-size: 1rem;
-        }
-
-        @media (max-width: 768px) {
-            .info-box {
-                padding: 1.5rem;
-                font-size: 0.95rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .info-box {
-                padding: 1.25rem;
-                font-size: 0.9rem;
-            }
-        }
-
-        .info-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 0;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .info-row:last-child {
-            border-bottom: none;
-        }
-
-        .info-label {
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-size: 0.9rem;
-        }
-
-        @media (max-width: 768px) {
-            .info-label {
-                font-size: 0.8rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .info-label {
-                font-size: 0.75rem;
-            }
-        }
-
-        .info-value {
-            font-size: 1.1rem;
-        }
-
-        @media (max-width: 768px) {
-            .info-value {
-                font-size: 1rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .info-value {
-                font-size: 0.85rem;
-            }
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            border: 1px solid #1a1a1a;
-            font-size: 0.95rem;
-        }
-
-        @media (max-width: 768px) {
-            table {
-                font-size: 0.85rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            table {
-                font-size: 0.75rem;
-            }
-        }
-
-        th {
-            background: #1a1a1a;
-            color: white;
-            padding: 1rem;
-            text-align: left;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-size: 0.85rem;
-        }
-
-        @media (max-width: 768px) {
-            th {
-                padding: 0.75rem;
-                font-size: 0.75rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            th {
-                padding: 0.5rem;
-                font-size: 0.7rem;
-            }
-        }
-
-        td {
-            padding: 1rem;
-            border-bottom: 1px solid #e0e0e0;
-            font-size: 0.95rem;
-        }
-
-        @media (max-width: 768px) {
-            td {
-                padding: 0.75rem;
-                font-size: 0.85rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            td {
-                padding: 0.5rem;
-                font-size: 0.75rem;
-            }
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        .total-row {
-            font-weight: 600;
-            background: #f9f9f9;
-        }
-
-        .final-row {
-            font-weight: 700;
-            font-size: 1.2rem;
-            background: #1a1a1a;
-            color: white;
-        }
-
-        @media (max-width: 768px) {
-            .final-row {
-                font-size: 1.1rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .final-row {
-                font-size: 1rem;
-            }
-        }
-
-        .navigation {
-            position: fixed;
-            bottom: 3rem;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 1rem;
-            z-index: 100;
-        }
-
-        @media (max-width: 768px) {
-            .navigation {
-                bottom: 2rem;
-                gap: 0.75rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .navigation {
-                bottom: 1.5rem;
-                gap: 0.5rem;
-            }
-        }
-
-        .nav-btn {
-            width: 3rem;
-            height: 3rem;
-            border: 2px solid #1a1a1a;
-            background: white;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            font-weight: 600;
-        }
-
-        @media (max-width: 768px) {
-            .nav-btn {
-                width: 2.5rem;
-                height: 2.5rem;
-                font-size: 1rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .nav-btn {
-                width: 2rem;
-                height: 2rem;
-                font-size: 0.9rem;
-                border: 1.5px solid #1a1a1a;
-            }
-        }
-
-        .nav-btn:hover {
-            background: #1a1a1a;
-            color: white;
-        }
-
-        .nav-btn:active {
-            transform: scale(0.95);
-        }
-
-        .nav-dot {
-            width: 12px;
-            height: 12px;
-            border: 2px solid #1a1a1a;
-            background: transparent;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        @media (max-width: 768px) {
-            .nav-dot {
-                width: 10px;
-                height: 10px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .nav-dot {
-                width: 8px;
-                height: 8px;
-                border: 1.5px solid #1a1a1a;
-            }
-        }
-
-        .nav-dot.active {
-            background: #1a1a1a;
-        }
-
-        .slide-counter {
-            position: fixed;
-            bottom: 3rem;
-            right: 3rem;
-            font-size: 1rem;
-            letter-spacing: 0.1em;
-            font-weight: 600;
-        }
-
-        @media (max-width: 768px) {
-            .slide-counter {
-                bottom: 2rem;
-                right: 2rem;
-                font-size: 0.9rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .slide-counter {
-                bottom: 1.5rem;
-                right: 1.5rem;
-                font-size: 0.8rem;
-            }
-        }
-
-        .context-text {
-            line-height: 1.6;
-            font-size: 1rem;
-        }
-
-        @media (max-width: 768px) {
-            .context-text {
-                font-size: 0.95rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .context-text {
-                font-size: 0.85rem;
-                line-height: 1.5;
-            }
+        @media(max-width:440px){
+            .slide{padding:2rem 1.25rem 3.5rem}
+            .heading{font-size:1.3rem;margin-bottom:.5rem}
+            .title-main{font-size:2.2rem}
+            .metrics{grid-template-columns:1fr;gap:.5rem;margin-top:1rem}
+            .mc{display:flex;align-items:center;gap:1.25rem;text-align:left;padding:.75rem 1rem}
+            .mc-n{font-size:1.75rem;min-width:2.5rem;margin-bottom:0}
+            .m-total{flex-direction:column;gap:.25rem;align-items:flex-start;margin-top:.75rem;padding:.75rem 1rem}
+            .brand,.counter{display:none}
+            .ir{flex-direction:column;align-items:flex-start;gap:.15rem;padding:.7rem 1rem}
+            .tbl th,.tbl td{padding:.5rem .65rem;font-size:.7rem}
+            .recap-item{flex-direction:column;align-items:flex-start;gap:.5rem;padding:.9rem 1rem}
+            .recap-amt{margin-left:0;font-size:1rem}
+            .recap-total{flex-direction:column;align-items:flex-start;gap:.25rem;padding:.9rem 1rem}
+            .recap-total-amt{font-size:1.2rem}
+            .mc-single{flex-direction:column;text-align:center;gap:.75rem;padding:1.25rem}
         }
     </style>
 </head>
 <body>
-    <div class="slideshow">
-        <!-- Slide 1: Title -->
+
+    <div class="progress" id="progress" style="width:20%"></div>
+    <div class="brand">BOTE.</div>
+
+    <div class="deck">
+
+        <!-- 1. Title -->
         <div class="slide active">
-            <div class="slide-content" style="display: flex; align-items: center; justify-content: center; height: 100%; text-align: center;">
-                <div>
-                    <h1 class="slide-title" style="border-bottom: none; margin-bottom: 0; font-size: clamp(2.5rem, 8vw, 5rem);">FRENCH MUSH × BOTE</h1>
-                    <div class="slide-subtitle" style="font-size: clamp(1rem, 3vw, 1.5rem); margin-top: 3rem;">Mush Days 2026</div>
+            <div class="slide-inner tc">
+                <h1 class="title-main rv">FRENCH MUSH <span>x</span> BOTE</h1>
+                <div class="accent-bar"></div>
+                <div class="title-sub rv d2">Devis Mush Days 2026</div>
+            </div>
+        </div>
+
+        <!-- 2. Production -->
+        <div class="slide">
+            <div class="slide-inner">
+                <div class="tag rv">Production</div>
+                <h2 class="heading rv d1"><strong>31</strong> livrables</h2>
+                <p class="desc rv d2">Production Mush Days 2026. Campagnes, flows et supports de conversion, du 28 mars au 10 avril.</p>
+                <div class="mc-single rv d3">
+                    <div class="mc-n">31</div>
+                    <div class="mc-info">
+                        <div class="mc-l">E-mails</div>
+                        <div class="mc-d">Flows + newsletters</div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Slide 2: Contexte -->
+        <!-- 3. Tarification -->
         <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">Contexte</h2>
-            </div>
-            <div class="slide-content">
-                <div class="info-box">
-                    <p class="context-text">Production supplementaire pour les <strong>Mush Days 2026</strong>.</p>
-                    <p class="context-text" style="margin-top: 1rem;">Periode concernee du 28/03 au 10/04.</p>
+            <div class="slide-inner">
+                <div class="tag rv">Tarification</div>
+                <h2 class="heading rv d1">Principe de <strong>tarification</strong></h2>
+                <p class="desc rv d2">Le contrat French Mush inclut <strong>11 unites</strong>. Le volume supplementaire est facture selon une grille degressive.</p>
+                <div class="ic rv d3">
+                    <div class="ir">
+                        <span class="ir-l">Production totale</span>
+                        <span class="ir-v">31 livrables</span>
+                    </div>
+                    <div class="ir">
+                        <span class="ir-l">Inclus dans le contrat</span>
+                        <span class="ir-v">11 unites</span>
+                    </div>
+                    <div class="ir hl">
+                        <span class="ir-l">Volume supplementaire</span>
+                        <span class="ir-v">20 unites</span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Slide 3: Production -->
+        <!-- 4. Grille -->
         <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">Production</h2>
-            </div>
-            <div class="slide-content">
-                <p class="context-text" style="margin-bottom: 1.5rem;">Volumes supplementaires de production pour les Mush Days.</p>
-                <table>
+            <div class="slide-inner">
+                <div class="tag rv">Tarification</div>
+                <h2 class="heading rv d1">Grille <strong>degressive</strong></h2>
+                <table class="tbl rv d2">
                     <thead>
                         <tr>
-                            <th>Livrable</th>
-                            <th>Quantite</th>
+                            <th>Tranche</th>
+                            <th>Unites</th>
+                            <th class="r">Prix unit.</th>
+                            <th class="r">Total</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>E-mails supplementaires</td>
-                            <td>20 livrables (flows + newsletters)</td>
+                            <td>Tranche 1</td>
+                            <td>10</td>
+                            <td class="r">200 &#8364;</td>
+                            <td class="r b">2 000 &#8364;</td>
+                        </tr>
+                        <tr>
+                            <td>Tranche 2</td>
+                            <td>10</td>
+                            <td class="r">150 &#8364;</td>
+                            <td class="r b">1 500 &#8364;</td>
+                        </tr>
+                        <tr class="rt">
+                            <td colspan="3">Total production</td>
+                            <td class="r b">3 500 &#8364;</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
-        <!-- Slide 4: Principe de tarification -->
+        <!-- 5. Recap -->
         <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">Principe de tarification</h2>
-                <div class="slide-subtitle">Mush Days 2026</div>
-            </div>
-            <div class="slide-content">
-                <p class="context-text" style="margin-bottom: 1.5rem;">Le volume du contrat de base a ete entierement consomme par la production courante. L'integralite des Mush Days est donc facturee selon la grille degressive.</p>
-
-                <div class="info-box" style="margin-bottom: 1.5rem;">
-                    <div class="info-row">
-                        <span class="info-label">Volume total Mush Days</span>
-                        <span class="info-value">20 e-mails supplementaires</span>
+            <div class="slide-inner">
+                <div class="tag rv">Recapitulatif</div>
+                <h2 class="heading rv d1">Total <strong>projet</strong></h2>
+                <div class="recap rv d2">
+                    <div class="recap-item">
+                        <div class="recap-left">
+                            <div class="recap-label">Production e-mails</div>
+                            <div class="recap-sub">20 unites suppl. (tranches 1+2)</div>
+                        </div>
+                        <div class="recap-amt">3 500,00 &#8364;</div>
                     </div>
-                    <div class="info-row">
-                        <span class="info-label">Equivalent en unites</span>
-                        <span class="info-value">20 unites</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">Contrat de base (restant)</span>
-                        <span class="info-value">0 unite</span>
-                    </div>
-                    <div class="info-row" style="border-bottom: 2px solid #1a1a1a; padding-bottom: 1rem;">
-                        <span class="info-label" style="font-size: 1.05rem;">Volume supplementaire facture</span>
-                        <span class="info-value" style="font-size: 1.15rem; font-weight: 700;">20 unites</span>
+                    <div class="recap-total">
+                        <span class="recap-total-label">Total HT</span>
+                        <span class="recap-total-amt">3 500,00 &#8364;</span>
                     </div>
                 </div>
-
-                <p class="context-text" style="color: #666; font-size: 0.9rem;">Grille degressive detaillee slide suivante.</p>
             </div>
         </div>
 
-        <!-- Slide 5: Calcul detaille -->
-        <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">Tarification</h2>
-                <div class="slide-subtitle">Grille degressive</div>
-            </div>
-            <div class="slide-content">
-                <p class="context-text" style="margin-bottom: 1.5rem;">Application de la grille tarifaire sur 20 unites supplementaires.</p>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Tranches</th>
-                            <th>Prix unitaire</th>
-                            <th>Total</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>0-10 unites</td>
-                            <td>200 &euro;</td>
-                            <td>2 000 &euro;</td>
-                        </tr>
-                        <tr>
-                            <td>10-20 unites (10 unites)</td>
-                            <td>150 &euro;</td>
-                            <td>1 500 &euro;</td>
-                        </tr>
-                        <tr class="total-row">
-                            <td colspan="2">Sous-total production</td>
-                            <td>3 500 &euro;</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- Slide 6: Recapitulatif -->
-        <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">Recapitulatif</h2>
-                <div class="slide-subtitle">Mush Days 2026</div>
-            </div>
-            <div class="slide-content">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Designation</th>
-                            <th style="text-align: right; width: 150px;">Quantite</th>
-                            <th style="text-align: right; width: 180px;">Montant HT</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Production (E-mails)</td>
-                            <td style="text-align: right;">20 unites</td>
-                            <td style="text-align: right;">3 500,00 &euro;</td>
-                        </tr>
-                        <tr style="height: 0.5rem;">
-                            <td colspan="3" style="border-bottom: 2px solid #1a1a1a;"></td>
-                        </tr>
-                        <tr class="final-row">
-                            <td colspan="2" style="text-align: right; font-size: 1.25rem; letter-spacing: 0.05em;">TOTAL HT</td>
-                            <td style="text-align: right; font-size: 1.4rem; white-space: nowrap;">3 500,00 &euro;</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
     </div>
 
-    <div class="navigation">
-        <button class="nav-btn" onclick="prevSlide()">&larr;</button>
-        <div class="nav-dot active" onclick="goToSlide(0)"></div>
-        <div class="nav-dot" onclick="goToSlide(1)"></div>
-        <div class="nav-dot" onclick="goToSlide(2)"></div>
-        <div class="nav-dot" onclick="goToSlide(3)"></div>
-        <div class="nav-dot" onclick="goToSlide(4)"></div>
-        <div class="nav-dot" onclick="goToSlide(5)"></div>
-        <button class="nav-btn" onclick="nextSlide()">&rarr;</button>
+    <!-- Nav -->
+    <div class="nav">
+        <button class="nav-btn" onclick="go(-1)" aria-label="Precedent">&#8592;</button>
+        <div class="dots" id="dots"></div>
+        <button class="nav-btn" onclick="go(1)" aria-label="Suivant">&#8594;</button>
     </div>
-
-    <div class="slide-counter">
-        <span id="current">01</span> / <span id="total">06</span>
-    </div>
+    <div class="counter"><span class="c" id="cur">01</span> / <span id="tot">05</span></div>
 
     <script>
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.slide');
-        const dots = document.querySelectorAll('.nav-dot');
-        const totalSlides = slides.length;
+        const slides=document.querySelectorAll('.slide'),N=slides.length;
+        let i=0;
 
-        function updateSlide() {
-            slides.forEach((slide, index) => {
-                slide.classList.remove('active');
-                if (index === currentSlide) {
-                    slide.classList.add('active');
-                }
-            });
-
-            dots.forEach((dot, index) => {
-                dot.classList.remove('active');
-                if (index === currentSlide) {
-                    dot.classList.add('active');
-                }
-            });
-
-            document.getElementById('current').textContent =
-                String(currentSlide + 1).padStart(2, '0');
-            document.getElementById('total').textContent =
-                String(totalSlides).padStart(2, '0');
+        const dotsEl=document.getElementById('dots');
+        for(let d=0;d<N;d++){
+            const dot=document.createElement('div');
+            dot.className='dot'+(d===0?' on':'');
+            dot.onclick=()=>jump(d);
+            dotsEl.appendChild(dot);
         }
 
-        function nextSlide() {
-            currentSlide = (currentSlide + 1) % totalSlides;
-            updateSlide();
+        function update(){
+            slides.forEach((s,idx)=>s.classList.toggle('active',idx===i));
+            document.querySelectorAll('.dot').forEach((d,idx)=>d.classList.toggle('on',idx===i));
+            document.getElementById('cur').textContent=String(i+1).padStart(2,'0');
+            document.getElementById('tot').textContent=String(N).padStart(2,'0');
+            document.getElementById('progress').style.width=((i+1)/N*100)+'%';
         }
 
-        function prevSlide() {
-            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-            updateSlide();
-        }
+        function go(dir){i=(i+dir+N)%N;update()}
+        function jump(idx){i=idx;update()}
 
-        function goToSlide(index) {
-            currentSlide = index;
-            updateSlide();
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight' || e.key === ' ') {
-                e.preventDefault();
-                nextSlide();
-            } else if (e.key === 'ArrowLeft') {
-                e.preventDefault();
-                prevSlide();
-            } else if (e.key >= '1' && e.key <= '6') {
-                goToSlide(parseInt(e.key) - 1);
-            }
+        document.addEventListener('keydown',e=>{
+            if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(1)}
+            else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}
+            else if(e.key==='Escape'){jump(0)}
+            else if(+e.key>=1&&+e.key<=N){jump(+e.key-1)}
         });
 
-        let touchStartX = 0;
-        let touchEndX = 0;
-
-        document.addEventListener('touchstart', (e) => {
-            touchStartX = e.changedTouches[0].screenX;
+        let tx=0;
+        document.addEventListener('touchstart',e=>{tx=e.changedTouches[0].screenX},{passive:true});
+        document.addEventListener('touchend',e=>{
+            const dx=e.changedTouches[0].screenX-tx;
+            if(dx<-50)go(1);else if(dx>50)go(-1);
         });
-
-        document.addEventListener('touchend', (e) => {
-            touchEndX = e.changedTouches[0].screenX;
-            handleSwipe();
-        });
-
-        function handleSwipe() {
-            if (touchEndX < touchStartX - 50) {
-                nextSlide();
-            }
-            if (touchEndX > touchStartX + 50) {
-                prevSlide();
-            }
-        }
     </script>
 </body>
 </html>
